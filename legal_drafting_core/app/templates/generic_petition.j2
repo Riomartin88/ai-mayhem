@@ -1,0 +1,55 @@
+IN THE COURT OF {{ court_name }}
+AT {{ jurisdiction }}
+
+Matter ID: {{ matter.matter_id }}
+Document Type: {{ document_type | replace("_", " ") | upper }}
+Date: {{ today }}
+Note: {{ assistant_notice }}
+
+Between:
+{{ client_name }}                                              ...Petitioner/Complainant
+{% if respondents %}
+and
+{% for party_name in respondents %}
+{{ party_name }}                                               ...Respondent/Opposite Party
+{% endfor %}
+{% else %}
+and
+[TBD - confirm respondent/opposite party details]             ...Respondent/Opposite Party
+{% endif %}
+
+MOST RESPECTFULLY SHOWETH:
+
+1. That the Petitioner/Complainant submits the present matter on the following facts and circumstances.
+
+FACTUAL BACKGROUND
+{% for item in factual_background %}
+   {{ loop.index }}. {{ item }}
+{% endfor %}
+
+CHRONOLOGY OF MATERIAL EVENTS
+{% for item in chronology_lines %}
+   {{ loop.index }}. {{ item.date }} - {{ item.description }}
+{% endfor %}
+
+GROUNDS
+{% for basis in legal_basis_lines %}
+   {{ loop.index }}. {{ basis }}
+{% endfor %}
+
+PRAYER
+In the premises aforesaid, it is most respectfully prayed that this Hon'ble Court may be pleased to:
+{% for relief in relief_lines %}
+   {{ loop.index }}. {{ relief }}
+{% endfor %}
+   Pass such other and further orders as this Hon'ble Court may deem fit and proper in the interest of justice.
+
+VERIFICATION
+I, {{ client_name }}, do hereby verify that the contents of this petition/complaint are true to my knowledge and belief,
+derived from records made available and instructions received, and nothing material has been concealed therefrom.
+
+Place: [TBD - confirm place]
+Date: {{ today }}
+
+Signature:
+[TBD - confirm signing authority]

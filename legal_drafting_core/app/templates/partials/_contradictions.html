@@ -1,0 +1,39 @@
+{% if matter.contradictions %}
+  <p class="callout error">
+    Contradictions were detected in extracted facts. Resolve them before final legal filing.
+  </p>
+  <ul class="list">
+    {% for contradiction in matter.contradictions %}
+      <li class="item-panel item-error">
+        <strong>{{ contradiction.description }}</strong>
+        <span class="badge {{ contradiction.severity.value }}">{{ contradiction.severity.value }}</span>
+        {% if contradiction.resolution_needed %}
+          <br /><small class="muted">Resolution needed: {{ contradiction.resolution_needed }}</small>
+        {% endif %}
+        {% if contradiction.evidence_side_a or contradiction.evidence_side_b %}
+          <details>
+            <summary>Evidence references</summary>
+            {% if contradiction.evidence_side_a %}
+              <p><strong>Side A</strong></p>
+              <ul>
+                {% for ref in contradiction.evidence_side_a %}
+                  <li>{{ ref.file_name }}{% if ref.page_number %} (p.{{ ref.page_number }}){% endif %}: {{ ref.snippet or "-" }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if contradiction.evidence_side_b %}
+              <p><strong>Side B</strong></p>
+              <ul>
+                {% for ref in contradiction.evidence_side_b %}
+                  <li>{{ ref.file_name }}{% if ref.page_number %} (p.{{ ref.page_number }}){% endif %}: {{ ref.snippet or "-" }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </details>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="callout success">No contradictions detected.</p>
+{% endif %}

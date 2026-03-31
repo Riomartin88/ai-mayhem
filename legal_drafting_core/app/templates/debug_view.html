@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Debug View | {{ matter.matter_id }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Debug View</h2>
+  <p><strong>Matter ID:</strong> {{ matter.matter_id }}</p>
+  <p><a href="{{ url_for('ui_matter_review', matter_id=matter.matter_id) }}">Back to Matter Review</a></p>
+</section>
+
+<section class="card">
+  <h2>Raw Matter JSON</h2>
+  <pre class="json-block">{{ matter_raw_json }}</pre>
+</section>
+
+<section class="card">
+  <h2>Raw Draft JSON</h2>
+  {% if draft %}
+    <pre class="json-block">{{ draft_raw_json }}</pre>
+  {% else %}
+    <p class="muted">No draft generated yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+IN THE COURT OF {{ court_name }}
+AT {{ jurisdiction }}
+
+Case Type: {{ case_type }}
+Date: {{ today }}
+Matter ID: {{ matter.matter_id }}
+Note: {{ assistant_notice }}
+
+Complainant:
+{{ client_name }}
+
+Accused / Opposite Parties:
+{% for party_name in respondents %}
+{{ loop.index }}. {{ party_name }}
+{% endfor %}
+
+FACTS OF COMPLAINT
+1. The complainant respectfully submits the following factual background:
+{% for item in factual_background %}
+   {{ loop.index }}. {{ item }}
+{% endfor %}
+
+2. Material chronology:
+{% for item in chronology_lines %}
+   {{ loop.index }}. On {{ item.date }}, {{ item.description }}
+{% endfor %}
+
+CAUSE OF ACTION
+{% for basis in legal_basis_lines %}
+{{ loop.index }}. {{ basis }}
+{% endfor %}
+
+PRAYER
+In view of the above, it is prayed that this Hon'ble Court may be pleased to:
+{% for relief in relief_lines %}
+{{ loop.index }}. {{ relief }}
+{% endfor %}
+Pass such further order(s) as deemed fit in the interest of justice.

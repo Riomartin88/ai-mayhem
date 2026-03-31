@@ -1,0 +1,22 @@
+<nav class="step-strip" aria-label="Workflow steps">
+  <div class="step-item {% if current_step >= 1 %}done{% endif %} {% if current_step == 1 %}active{% endif %}">
+    <span class="step-num">1</span>
+    <span class="step-label">Upload</span>
+  </div>
+  <div class="step-item {% if current_step >= 2 %}done{% endif %} {% if current_step == 2 %}active{% endif %}">
+    <span class="step-num">2</span>
+    <span class="step-label">Review Matter</span>
+  </div>
+  <div class="step-item {% if current_step >= 3 %}done{% endif %} {% if current_step == 3 %}active{% endif %}">
+    <span class="step-num">3</span>
+    <span class="step-label">Answer Gaps</span>
+  </div>
+  <div class="step-item {% if current_step >= 4 %}done{% endif %} {% if current_step == 4 %}active{% endif %}">
+    <span class="step-num">4</span>
+    <span class="step-label">Generate Draft</span>
+  </div>
+  <div class="step-item {% if current_step >= 5 %}done{% endif %} {% if current_step == 5 %}active{% endif %}">
+    <span class="step-num">5</span>
+    <span class="step-label">Review & Export</span>
+  </div>
+</nav>

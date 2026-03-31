@@ -1,0 +1,67 @@
+<div class="grid-two">
+  <div>
+    <p><strong>Matter ID:</strong> {{ matter.matter_id }}</p>
+    <p><strong>Case Type Candidate:</strong> {{ matter.case_type_candidate.value or "[TBD - confirm case type]" }}</p>
+    <p><strong>Court Type Candidate:</strong> {{ matter.court_type_candidate.value or "[TBD - confirm court type]" }}</p>
+    <p><strong>Jurisdiction:</strong> {{ matter.jurisdiction.value or "[TBD - confirm jurisdiction]" }}</p>
+    <p><strong>Language:</strong> {{ matter.language.value or "[TBD - confirm language]" }}</p>
+    <p><strong>Client Name:</strong> {{ matter.client_name.value or "[TBD - confirm client name]" }}</p>
+  </div>
+  <div>
+    <p><strong>Review Status:</strong> {{ matter.review_status.value }}</p>
+    <p><strong>Source Documents:</strong> {{ matter.source_documents | length }}</p>
+    <p><strong>Factual Assertions:</strong> {{ matter.factual_assertions | length }}</p>
+    <p><strong>Missing Information:</strong> {{ matter.missing_information | length }}</p>
+    <p><strong>Contradictions:</strong> {{ matter.contradictions | length }}</p>
+  </div>
+</div>
+
+<h3>Opposing Parties</h3>
+{% if matter.opposing_parties %}
+  <ul>
+    {% for party in matter.opposing_parties %}
+      <li>{{ party.name }} ({{ party.role }})</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No opposing parties extracted yet.</p>
+{% endif %}
+
+<h3>Chronology</h3>
+{% if matter.chronology %}
+  <ol>
+    {% for item in matter.chronology %}
+      <li>{{ item.event_date or "[TBD - confirm exact date]" }} - {{ item.description }}</li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="muted">No chronology extracted.</p>
+{% endif %}
+
+<h3>Police References</h3>
+{% if matter.police_references %}
+  <ul>
+    {% for ref in matter.police_references %}
+      <li>
+        {{ ref.fir_number or ref.complaint_number or ref.diary_number or "[TBD - confirm police reference]" }}
+        {% if ref.reference_date %} ({{ ref.reference_date }}){% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No police references extracted.</p>
+{% endif %}
+
+<h3>Property Details</h3>
+{% if matter.property_details %}
+  <ul>
+    {% for property in matter.property_details %}
+      <li>
+        {{ property.description or "[TBD - confirm property description]" }}
+        {% if property.address %} - {{ property.address }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No property details extracted.</p>
+{% endif %}

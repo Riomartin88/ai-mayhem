@@ -1,0 +1,33 @@
+{% if matter.factual_assertions %}
+  <div class="assertion-list">
+    {% for assertion in matter.factual_assertions %}
+      <article class="assertion-card">
+        <p class="assertion-text">{{ assertion.text }}</p>
+        <p>
+          <span class="badge {{ assertion.status.value }}">{{ assertion.status.value }}</span>
+          <small>confidence: {{ "%.2f"|format(assertion.confidence) }}</small>
+        </p>
+        {% if assertion.evidence_refs %}
+          <details>
+            <summary>Evidence ({{ assertion.evidence_refs | length }})</summary>
+            <ul>
+              {% for ref in assertion.evidence_refs %}
+                <li>
+                  <strong>{{ ref.file_name }}</strong>
+                  {% if ref.page_number %}(p.{{ ref.page_number }}){% endif %}
+                  {% if ref.chunk_id %} chunk: {{ ref.chunk_id }}{% endif %}
+                  <br />
+                  <small>{{ ref.snippet or "-" }}</small>
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% else %}
+          <p class="muted">No evidence refs attached.</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="muted">No factual assertions available.</p>
+{% endif %}

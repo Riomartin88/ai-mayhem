@@ -1,0 +1,45 @@
+{% if uploaded_files %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>MIME</th>
+        <th>Size</th>
+        <th>Parser</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for file in uploaded_files %}
+        <tr>
+          <td>
+            <strong>{{ file.original_name }}</strong><br />
+            <small class="muted">id: {{ file.id }}</small>
+          </td>
+          <td>{{ file.mime_type }}</td>
+          <td>{{ file.size_bytes }} bytes</td>
+          <td>{{ file.parser_used or "n/a" }}</td>
+          <td>
+            {% if file.is_duplicate %}
+              <span class="badge warning">Duplicate</span>
+            {% else %}
+              <span class="badge success">Stored</span>
+            {% endif %}
+            {% if file.warnings %}
+              <details>
+                <summary>Warnings</summary>
+                <ul>
+                  {% for warning in file.warnings %}
+                    <li>{{ warning }}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">No files uploaded in this review session yet.</p>
+{% endif %}

@@ -1,0 +1,17 @@
+{% if matter.missing_information %}
+  <p class="callout warning">
+    Missing information detected. Please resolve critical and important items before relying on the draft.
+  </p>
+  <ul class="list">
+    {% for item in matter.missing_information %}
+      <li class="item-panel item-warning">
+        <strong>{{ item.key }}</strong>
+        <span class="badge {{ item.severity.value }}">{{ item.severity.value }}</span><br />
+        {{ item.question }}<br />
+        <small class="muted">{{ item.reason }}</small>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="callout success">No missing information currently flagged.</p>
+{% endif %}

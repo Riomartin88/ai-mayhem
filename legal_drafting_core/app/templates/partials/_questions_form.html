@@ -1,0 +1,17 @@
+{% if questions %}
+  <form action="{{ url_for('ui_submit_answers', matter_id=matter.matter_id) }}" method="post" class="form-grid">
+    {% for question in questions %}
+      <div class="question-block">
+        <label for="answer__{{ question.key }}">
+          {{ loop.index }}. {{ question.question }}
+          <span class="badge {{ question.priority.value }}">{{ question.priority.value }}</span>
+        </label>
+        <small class="muted">{{ question.reason }}</small>
+        <textarea id="answer__{{ question.key }}" name="answer__{{ question.key }}" rows="3" placeholder="Type answer here..."></textarea>
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn">Submit Answers</button>
+  </form>
+{% else %}
+  <p class="muted">No follow-up questions generated at this stage.</p>
+{% endif %}

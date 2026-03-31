@@ -1,0 +1,54 @@
+{% if draft.validation_report %}
+  <div class="score-grid">
+    <div class="score-pill"><span>Evidence Coverage</span><strong>{{ draft.validation_report.evidence_coverage_score }}%</strong></div>
+    <div class="score-pill"><span>Draft Completeness</span><strong>{{ draft.validation_report.draft_completeness_score }}%</strong></div>
+    <div class="score-pill"><span>Template Compliance</span><strong>{{ draft.validation_report.template_compliance_score }}%</strong></div>
+  </div>
+
+  {% if draft.validation_issues or draft.unsupported_claims or draft.placeholders %}
+    <p class="callout warning">Validation warnings are present. Advocate review is required before finalization.</p>
+  {% else %}
+    <p class="callout success">No major validation warnings were detected.</p>
+  {% endif %}
+
+  {% if draft.validation_issues %}
+    <h3>Validation Issues</h3>
+    <ul class="list">
+      {% for issue in draft.validation_issues %}
+        <li class="item-panel item-warning">
+          <span class="badge {{ issue.severity.value }}">{{ issue.severity.value }}</span>
+          <strong>{{ issue.code }}</strong>: {{ issue.message }}
+          {% if issue.recommendation %}
+            <br /><small class="muted">Recommendation: {{ issue.recommendation }}</small>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No validation issues reported.</p>
+  {% endif %}
+
+  <h3>Unsupported Claims</h3>
+  {% if draft.unsupported_claims %}
+    <ul class="list">
+      {% for claim in draft.unsupported_claims %}
+        <li class="item-panel item-error">{{ claim }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No unsupported claims detected in draft text.</p>
+  {% endif %}
+
+  <h3>Unresolved Placeholders</h3>
+  {% if draft.placeholders %}
+    <ul class="list">
+      {% for placeholder in draft.placeholders %}
+        <li class="item-panel item-warning">{{ placeholder }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No unresolved placeholders remain.</p>
+  {% endif %}
+{% else %}
+  <p class="muted">Validation report not available.</p>
+{% endif %}

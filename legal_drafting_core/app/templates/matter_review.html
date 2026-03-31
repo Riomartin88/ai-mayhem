@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Matter Review | {{ matter.matter_id }}{% endblock %}
+
+{% block content %}
+{% set current_step = 3 %}
+{% include "partials/_step_strip.html" %}
+
+<section class="card {% if matter.missing_information or matter.contradictions %}card-risk{% endif %}">
+  <h2>Review Alerts</h2>
+  {% if matter.missing_information or matter.contradictions %}
+    <div class="actions-row">
+      <span class="badge warning">Missing info: {{ matter.missing_information | length }}</span>
+      <span class="badge error">Contradictions: {{ matter.contradictions | length }}</span>
+    </div>
+    <p class="muted">Resolve critical gaps and contradictions before relying on generated draft text.</p>
+  {% else %}
+    <p class="callout success">No critical extraction alerts currently flagged.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Step 2: Review Extracted Matter</h2>
+  {% include "partials/_matter_summary.html" %}
+</section>
+
+<section class="card {% if matter.missing_information %}card-attention{% endif %}">
+  <h2>Missing Information</h2>
+  {% include "partials/_missing_info.html" %}
+</section>
+
+<section class="card {% if matter.contradictions %}card-risk{% endif %}">
+  <h2>Contradictions</h2>
+  {% include "partials/_contradictions.html" %}
+</section>
+
+<section class="card">
+  <h2>Evidence-Backed Factual Assertions</h2>
+  {% include "partials/_assertions.html" %}
+</section>
+
+<section class="card">
+  <h2>Step 3: Answer Follow-up Questions</h2>
+  {% include "partials/_questions_form.html" %}
+</section>
+
+<section class="card">
+  <h2>Step 4: Generate Draft</h2>
+  {% include "partials/_draft_form.html" %}
+  {% if draft %}
+    <p>
+      Latest draft available:
+      <a href="{{ url_for('ui_draft_review', matter_id=matter.matter_id) }}">Open Draft Review</a>
+    </p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Debug / Technical Inspection</h2>
+  <p>
+    <a class="btn btn-link" href="{{ url_for('ui_matter_debug', matter_id=matter.matter_id) }}">Open Full Debug View</a>
+  </p>
+  {% include "partials/_debug_json.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+AFFIDAVIT
+Note: {{ assistant_notice }}
+
+I, {{ client_name }}, do hereby solemnly affirm and state as follows:
+
+DEPONENT DETAILS
+1. Name of Deponent: {{ client_name }}
+2. Jurisdiction: {{ jurisdiction }}
+3. Matter ID: {{ matter.matter_id }}
+
+STATEMENT
+{% for item in factual_background %}
+{{ loop.index }}. {{ item }}
+{% endfor %}
+{% if not factual_background %}
+1. [TBD - confirm factual statement for affidavit]
+{% endif %}
+
+SUPPORTING CHRONOLOGY
+{% for item in chronology_lines %}
+{{ loop.index }}. {{ item.date }} - {{ item.description }}
+{% endfor %}
+
+VERIFICATION
+I verify that the contents above are true and correct to my knowledge and belief based on available records.
+Nothing material has been concealed therefrom.
+
+Place: [TBD - confirm place]
+Date: {{ today }}
+Signature of Deponent: [TBD - confirm signature block]

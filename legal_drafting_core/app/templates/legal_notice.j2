@@ -1,0 +1,34 @@
+LEGAL NOTICE
+Date: {{ today }}
+Note: {{ assistant_notice }}
+
+From:
+Counsel for {{ client_name }}
+
+To:
+{% for party_name in respondents %}
+{{ loop.index }}. {{ party_name }}
+{% endfor %}
+
+Subject: Legal Notice regarding {{ case_type }}
+
+NOTICE FACTS
+Under instructions from my client, I hereby state:
+{% for item in factual_background %}
+{{ loop.index }}. {{ item }}
+{% endfor %}
+
+Material chronology:
+{% for item in chronology_lines %}
+{{ loop.index }}. {{ item.date }} - {{ item.description }}
+{% endfor %}
+
+DEMAND
+You are hereby called upon to:
+{% for relief in relief_lines %}
+{{ loop.index }}. {{ relief }}
+{% endfor %}
+
+NOTICE PERIOD
+You are required to comply within [TBD - confirm notice period] days from receipt of this notice,
+failing which my client shall initiate appropriate legal proceedings at your risk as to costs and consequences.

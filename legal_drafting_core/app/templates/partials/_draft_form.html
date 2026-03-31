@@ -1,0 +1,28 @@
+<form action="{{ url_for('ui_generate_draft', matter_id=matter.matter_id) }}" method="post" class="form-grid">
+  <label for="document_type">Document Type</label>
+  <select id="document_type" name="document_type" required>
+    <option value="generic_petition">Generic Petition</option>
+    <option value="complaint">Complaint</option>
+    <option value="affidavit">Affidavit</option>
+    <option value="legal_notice">Legal Notice</option>
+  </select>
+
+  <label for="template_name">Template Name (optional override)</label>
+  <input id="template_name" name="template_name" type="text" placeholder="e.g., complaint.j2" />
+
+  <label for="drafting_notes">Drafting Notes (optional)</label>
+  <textarea id="drafting_notes" name="drafting_notes" rows="3" placeholder="Style or formatting notes for review draft"></textarea>
+
+  <label class="checkbox">
+    <input type="checkbox" name="include_internal_citations" checked />
+    Include internal evidence citation markers
+  </label>
+
+  <div class="actions-row">
+    <button type="submit" class="btn">Generate Draft</button>
+  </div>
+</form>
+
+<form action="{{ url_for('ui_rerun_extraction', matter_id=matter.matter_id) }}" method="post" class="inline-form">
+  <button type="submit" class="btn btn-link">Re-run Extraction</button>
+</form>

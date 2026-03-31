@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Upload | Legal Drafting Review Console{% endblock %}
+
+{% block content %}
+{% set current_step = 1 %}
+{% include "partials/_step_strip.html" %}
+
+<section class="card">
+  <h2>Step 1: Upload Case Documents</h2>
+  <form action="{{ url_for('ui_upload') }}" method="post" enctype="multipart/form-data" class="form-grid">
+    <label for="files">Select one or more files (PDF, DOCX, TXT, images)</label>
+    <input id="files" name="files" type="file" multiple required />
+    <input type="hidden" name="existing_uploaded_ids" value="{{ uploaded_ids_csv }}" />
+    <button type="submit" class="btn">Upload Files</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Uploaded Files</h2>
+  {% include "partials/_uploaded_files.html" %}
+</section>
+
+<section class="card">
+  <h2>Step 2: Create Matter from Uploaded Files</h2>
+  <form action="{{ url_for('ui_create_matter') }}" method="post" class="form-grid">
+    <input type="hidden" name="uploaded_ids" value="{{ uploaded_ids_csv }}" />
+    <label for="case_type_hint">Case Type Hint (optional)</label>
+    <input id="case_type_hint" name="case_type_hint" type="text" placeholder="e.g., Civil Injunction" />
+
+    <label for="jurisdiction_hint">Jurisdiction Hint (optional)</label>
+    <input id="jurisdiction_hint" name="jurisdiction_hint" type="text" placeholder="e.g., Mumbai" />
+
+    <label for="language_hint">Language Hint (optional)</label>
+    <input id="language_hint" name="language_hint" type="text" placeholder="e.g., English / Hindi" />
+
+    <button type="submit" class="btn" {% if not uploaded_files %}disabled{% endif %}>
+      Create Matter from Uploaded Files
+    </button>
+  </form>
+  {% if not uploaded_files %}
+    <p class="muted">Upload at least one file to enable matter creation.</p>
+  {% endif %}
+</section>
+{% endblock %}

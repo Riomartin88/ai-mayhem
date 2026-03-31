@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Legal Drafting Review Console{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Legal Drafting Review Console</h1>
+      <p class="subtitle">
+        Upload case materials, extract structured facts, answer missing questions, and generate a legal draft for review.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="steps">
+      <h2>Workflow</h2>
+      <ol>
+        <li>Upload files</li>
+        <li>Create and review matter</li>
+        <li>Fill missing information</li>
+        <li>Generate draft</li>
+        <li>Review validation and export</li>
+      </ol>
+      <a class="btn btn-link" href="{{ url_for('ui_home') }}">Go to Upload</a>
+    </aside>
+
+    <main class="content">
+      {% include "partials/_flash.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

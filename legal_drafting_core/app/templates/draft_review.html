@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Draft Review | {{ matter.matter_id }}{% endblock %}
+
+{% block content %}
+{% set current_step = 5 %}
+{% include "partials/_step_strip.html" %}
+
+<section class="card">
+  <h2>Step 5: Review Draft</h2>
+  <p><strong>Matter ID:</strong> {{ matter.matter_id }}</p>
+  <p><strong>Document Type:</strong> {{ draft.document_type.value }}</p>
+  <p><strong>Template:</strong> {{ draft.template_used }}</p>
+  <p>
+    <a href="{{ url_for('ui_matter_review', matter_id=matter.matter_id) }}">Back to Matter Review</a>
+  </p>
+</section>
+
+<section class="card">
+  <h2>Generated Draft</h2>
+  <article class="draft-paper">
+    {{ draft.raw_text }}
+  </article>
+</section>
+
+<section class="card validation-card">
+  <h2>Validation and Warnings</h2>
+  {% include "partials/_validation_panel.html" %}
+</section>
+
+<section class="card">
+  <h2>Export Actions</h2>
+  <div class="actions-row">
+    <a class="btn" href="{{ api_prefix }}/matter/{{ matter.matter_id }}/export/json" target="_blank">Download JSON</a>
+    <a class="btn" href="{{ api_prefix }}/matter/{{ matter.matter_id }}/export/markdown" target="_blank">Download Markdown</a>
+    <a class="btn" href="{{ api_prefix }}/matter/{{ matter.matter_id }}/export/docx">Download DOCX</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Debug JSON</h2>
+  <details>
+    <summary>Show Raw Draft JSON</summary>
+    <pre class="json-block">{{ draft_raw_json }}</pre>
+  </details>
+  <details>
+    <summary>Show Raw Matter JSON</summary>
+    <pre class="json-block">{{ matter_raw_json }}</pre>
+  </details>
+</section>
+{% endblock %}
